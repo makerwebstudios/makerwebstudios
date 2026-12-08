@@ -1,8 +1,8 @@
 import { useEffect } from "react";
-import Home from "./Home";
+import OnePage from "./OnePage";
 import CookieBanner from "../components/CookieBanner";
 
-// Homepage is the self-contained "Operator's Studio" redesign (its own nav + footer).
+// Homepage is the one-screen page (2026-12-08); the long "Operator's Studio" Home.jsx is retired, kept in git.
 // Keep the CookieBanner (consent + RB2B/analytics) and light theme; skip the old Layout
 // chrome so nothing else on the site changes.
 const MainSite = () => {
@@ -11,7 +11,7 @@ const MainSite = () => {
   }, []);
   return (
     <>
-      <Home />
+      <OnePage />
       <CookieBanner />
     </>
   );

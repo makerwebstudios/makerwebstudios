@@ -42,20 +42,12 @@ const Layout = ({ children }) => {
             </a>
             <div className="nav-button-group">
               <a
-                href="https://buy.stripe.com/6oUbJ3dnzd6U7BW7ydejK04"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn btn-sm btn-dark"
-              >
-                Start Foundation &mdash; $2,500
-              </a>
-              <a
                 href="https://calendly.com/hello-makerwebstudios/30min"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn btn-sm btn-primary"
               >
-                Free Audit
+                Book a free call
               </a>
             </div>
           </nav>
