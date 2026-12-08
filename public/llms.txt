@@ -20,6 +20,8 @@
 - Online ordering and quote/lead forms
 - Google Analytics and Search Console setup
 - Hosting, security and ongoing updates
+- Enterprise applications (web apps for sales teams and companies, including AI tools)
+- Custom software builds for business and personal operations
 
 Pricing is quoted per project after a short conversation.
 

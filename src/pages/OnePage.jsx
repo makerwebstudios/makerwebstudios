@@ -46,9 +46,9 @@ const CSS = `
   @media(max-width:899px) and (max-height:700px){.op1 .card p{display:none}.op1 .sub{font-size:14.5px}}
   @media(max-width:899px){.op1 .dk{display:none}.op1 ul{grid-template-columns:auto auto;justify-content:start}}
   @media(max-width:420px){.op1 ul{gap:6px 14px}.op1 li{font-size:13px;gap:6px}.op1 li::before{flex-basis:6px;height:6px}.op1 .card{padding:16px}.op1 h1{font-size:clamp(26px,7.6vw,34px)}}
-  @media(max-width:899px) and (max-height:680px){.op1 main{padding:10px 0}.op1 .cta{min-height:44px}.op1 .acts{gap:8px;margin-top:10px}.op1 header{padding-top:12px}}
+  @media(max-width:899px) and (max-height:680px){.op1 main{padding:10px 0}.op1 .cta{min-height:44px}.op1 .acts{gap:8px;margin-top:10px}.op1 header{padding-top:12px}.op1 ul{gap:4px 12px;margin-top:10px}.op1 .sub{margin-top:6px}.op1 h1{margin-top:6px}}
   @media(max-width:899px) and (max-height:600px){.op1 ul{display:none}}
-  @media(max-width:899px) and (min-height:840px){.op1 .who{display:flex}}
+  @media(max-width:899px) and (min-height:880px){.op1 .who{display:flex}}
   @media(max-height:600px) and (min-width:900px){.op1 .who{display:none}}
 `;
 
@@ -79,6 +79,8 @@ const OnePage = () => (
             <li>Online ordering &amp; forms</li>
             <li>Analytics &amp; tracking</li>
             <li>English &amp; Spanish</li>
+            <li>Enterprise applications</li>
+            <li>Custom software builds</li>
           </ul>
         </section>
         <aside className="card" aria-labelledby="c">
