@@ -32,7 +32,9 @@ import { promisify } from 'node:util';
 
 const execFileAsync = promisify(execFile);
 
-const ROUTES = ['', 'portfolio', 'mfg', 'privacy']; // '' = "/". Keep in sync with src/App.jsx
+const ROUTES = ['', 'privacy']; // '' = "/". Keep in sync with src/App.jsx
+// Retired 2026-12-08 (one-screen homepage): old URLs get a static redirect page to "/".
+const RETIRED = ['portfolio', 'mfg'];
 
 // Per-route <title> and meta description. The SPA never set these, so every
 // route inherited index.html's. That was harmless while the pages were empty
@@ -41,19 +43,6 @@ const ROUTES = ['', 'portfolio', 'mfg', 'privacy']; // '' = "/". Keep in sync wi
 // so the static output gets corrected here. Keep in sync with src/pages/.
 const ROUTE_META = {
   '': null, // homepage keeps what index.html already declares
-  portfolio: {
-    title: 'Our Work — Manufacturer & Trade Websites | Maker Web Studios',
-    description:
-      'Websites built for manufacturers and trades by someone who ran a $1.5M ' +
-      'manufacturing operation. See the work: ABBA Manufacturing, Valley Modern ' +
-      'Plumbing, and more.',
-  },
-  mfg: {
-    title: 'The Revenue Builder System for Texas Manufacturers | Maker Web Studios',
-    description:
-      'You built a serious operation — your website should show it. A web, SEO ' +
-      'and lead-generation system for Texas manufacturers, built by a manufacturer.',
-  },
   privacy: {
     title: 'Privacy Policy | Maker Web Studios',
     description:
@@ -209,6 +198,17 @@ for (const route of ROUTES) {
 server.close();
 
 writeFileSync(`${DIST}/404.html`, SHELL);
+
+// Retired routes: a tiny page that sends people (and crawlers) to the homepage.
+for (const route of RETIRED) {
+  mkdirSync(`${DIST}/${route}`, { recursive: true });
+  writeFileSync(`${DIST}/${route}/index.html`,
+    '<!doctype html><meta charset="utf-8"><title>Maker Web Studios</title>' +
+    '<link rel="canonical" href="https://makerwebstudios.com/">' +
+    '<meta name="robots" content="noindex, follow">' +
+    '<meta http-equiv="refresh" content="0; url=/">' +
+    '<script>location.replace("/")</script><a href="/">Maker Web Studios</a>');
+}
 
 if (failures.length) {
   console.warn(`postbuild: ⚠ ${failures.length} route(s) fell back to the shell: ${failures.join(', ')}`);
